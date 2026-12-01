@@ -564,8 +564,12 @@ export interface BandBlock {
   title: string;
   /** Capa horizontal (public/media/banda/). */
   poster: string;
-  /** Trecho de destaque em mp4 (public/media/banda/). */
-  src: string;
+  /** Trecho de destaque em mp4 (public/media/banda/). Sem ele, usa o YouTube. */
+  src?: string;
+  /** ID do vídeo no YouTube: o bloco abre o player do YouTube já limitado a `clipSeconds`. */
+  youtube?: string;
+  /** Quantos segundos do vídeo do YouTube passam no site (o resto é só no link "ver completo"). */
+  clipSeconds?: number;
   /** Duração do bloco completo, ex: "2:38". */
   duration?: string;
   /** Link do vídeo completo (Google Drive, com "qualquer pessoa com o link"). */
@@ -587,6 +591,8 @@ export interface BandInfo {
   contactUrl?: string;
   /** Blocos do show que passam na esteira da seção da banda. */
   blocks?: BandBlock[];
+  /** Presskit da banda: o PDF para baixar e as páginas (imagens) que abrem dentro do site. */
+  presskit?: { pdf: string; pages: { src: string; alt: string }[] };
 }
 
 export const BAND: BandInfo = {
@@ -595,7 +601,27 @@ export const BAND: BandInfo = {
   src: asset("media/banda/bloco-01.mp4"),
   contactUrl: "https://wa.me/message/YMSNO3ZSC3NGB1",
   // Prévias de 30 s dos blocos do show; o vídeo completo de cada um fica no Drive.
+  presskit: {
+    pdf: asset("media/banda/presskit-banda-sun-bar-love.pdf"),
+    pages: [
+      { src: asset("media/banda/presskit/pagina-1.webp"), alt: "Capa do presskit: Banda Sun, Bar & Love, um pouco da Sun no seu evento" },
+      { src: asset("media/banda/presskit/pagina-2.webp"), alt: "Release: a nossa essência virou música. A banda nasceu em 10.10.26" },
+      { src: asset("media/banda/presskit/pagina-3.webp"), alt: "Repertório: samba, pagode, brasilidades e sucessos da atualidade" },
+      { src: asset("media/banda/presskit/pagina-4.webp"), alt: "Quem faz o som: Alisson (pandeiro), Assis (voz e cavaco), Miller (banjo) e Natha (tantan)" },
+      { src: asset("media/banda/presskit/pagina-5.webp"), alt: "Uma experiência completa: artistas e músicos, figurino, cenografia e produção" },
+      { src: asset("media/banda/presskit/pagina-6.webp"), alt: "A trilha do seu próximo encontro: eventos de marcas, celebrações particulares e encontros corporativos" },
+      { src: asset("media/banda/presskit/pagina-7.webp"), alt: "A Sun no seu evento: contratações e informações pelo WhatsApp (51) 98163-3304" },
+    ],
+  },
   blocks: [
+    {
+      id: "gravacao-cenna",
+      title: "Gravação completa",
+      poster: asset("media/banda/gravacao-cenna.webp"),
+      youtube: "I1oAMqSif4I",
+      clipSeconds: 120,
+      fullUrl: "https://www.youtube.com/watch?v=I1oAMqSif4I",
+    },
     {
       id: "bloco-01",
       title: "Bloco 01",
