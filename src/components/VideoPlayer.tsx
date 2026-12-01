@@ -7,12 +7,14 @@ interface Props {
   src?: string;
   /** ID de vídeo do YouTube. */
   youtube?: string;
+  /** Com YouTube: para o vídeo depois desse tempo (em segundos). */
+  endSeconds?: number;
   /** Vídeo horizontal (16:9). Sem isso, o espaço de "em breve" é vertical. */
   landscape?: boolean;
 }
 
 /** Player do modal: arquivo, YouTube ou aviso de "em breve" enquanto o vídeo não existe. */
-export function VideoPlayer({ title, poster, src, youtube, landscape }: Props) {
+export function VideoPlayer({ title, poster, src, youtube, endSeconds, landscape }: Props) {
   if (src) {
     return (
       <video
@@ -30,7 +32,7 @@ export function VideoPlayer({ title, poster, src, youtube, landscape }: Props) {
       <div className="aspect-video w-full">
         <iframe
           className="size-full"
-          src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0${endSeconds ? `&start=0&end=${endSeconds}` : ""}`}
           title={title}
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
