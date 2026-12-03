@@ -56,6 +56,7 @@ Os cliques importantes são enviados como eventos (`src/analytics.ts`):
 | `shop_click` | clique em um produto | `product_id`, `color` |
 | `band_play`, `band_booking_click` | abrir o vídeo da banda, ou "Contrate aqui" | `has_video`, `location` |
 | `band_block_full_click` | "Assistir o bloco completo" (ou "completo no YouTube") em um bloco | `block` |
+| `band_audiovisual_click` | botão "Clique no link e veja o audiovisual completo" (YouTube) | `location` |
 | `band_presskit_open`, `band_presskit_download` | abrir o presskit da banda no site, ou baixar o PDF | `location` |
 | `tab_change` | trocar de aba | `area`, `tab` |
 | `edition_open` | abrir uma edição passada em "Ache a sua foto" | `event_id` |
