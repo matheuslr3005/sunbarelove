@@ -591,6 +591,8 @@ export interface BandInfo {
   contactUrl?: string;
   /** Blocos do show que passam na esteira da seção da banda. */
   blocks?: BandBlock[];
+  /** Link direto do audiovisual completo da banda no YouTube (botão "Clique no link e veja o audiovisual completo"). */
+  audiovisualUrl?: string;
   /** Presskit da banda: o PDF para baixar e as páginas (imagens) que abrem dentro do site. */
   presskit?: { pdf: string; pages: { src: string; alt: string }[] };
 }
@@ -600,6 +602,7 @@ export const BAND: BandInfo = {
   poster: asset("media/banda/bloco-01.webp"),
   src: asset("media/banda/bloco-01.mp4"),
   contactUrl: "https://wa.me/message/YMSNO3ZSC3NGB1",
+  audiovisualUrl: "https://www.youtube.com/watch?v=I1oAMqSif4I",
   // Prévias de 30 s dos blocos do show; o vídeo completo de cada um fica no Drive.
   presskit: {
     pdf: asset("media/banda/presskit-banda-sun-bar-love.pdf"),

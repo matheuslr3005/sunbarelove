@@ -43,6 +43,24 @@ function HireButton({ location, className = "" }: { location: string; className?
   );
 }
 
+const AUDIOVISUAL_LABEL = "CLIQUE NO LINK E VEJA O AUDIOVISUAL COMPLETO";
+
+/** Botão que leva direto ao audiovisual completo da banda no YouTube. */
+function AudiovisualButton({ location, className = "" }: { location: string; className?: string }) {
+  if (!BAND.audiovisualUrl) return null;
+  return (
+    <a
+      href={BAND.audiovisualUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track("band_audiovisual_click", { location })}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sun px-6 py-3 text-center text-[15px] font-bold leading-tight text-deep shadow-[0_12px_32px_-12px_rgba(255,200,40,0.8)] transition hover:brightness-105 active:scale-[0.97] ${className}`}
+    >
+      <Play size={20} weight="fill" className="shrink-0" /> {AUDIOVISUAL_LABEL} <ArrowUpRight size={18} weight="bold" className="shrink-0" />
+    </a>
+  );
+}
+
 /** Botão "Presskit": abre o documento da banda dentro do site. */
 function PresskitButton({ location, onOpen, className = "" }: { location: string; onOpen: () => void; className?: string }) {
   if (!BAND.presskit) return null;
@@ -238,6 +256,7 @@ export function Band() {
             <Reveal>
               <h3 className="font-display text-3xl uppercase leading-tight md:text-4xl">Blocos do show</h3>
               <p className="mt-2 max-w-xl text-cream/80">Passe pelos blocos, toque para assistir e escolha o repertório da sua festa.</p>
+              <AudiovisualButton location="banda_blocos" className="mt-5" />
             </Reveal>
           </div>
           <Conveyor
@@ -276,7 +295,8 @@ export function Band() {
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 md:p-5">
               <p className="font-display text-2xl uppercase leading-tight">{block.title}</p>
               <div className="flex flex-wrap items-center gap-3">
-                {block.fullUrl && (
+                {block.youtube && <AudiovisualButton location="banda_modal" />}
+                {block.fullUrl && !block.youtube && (
                   <a
                     href={block.fullUrl}
                     target="_blank"
